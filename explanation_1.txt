@@ -1,0 +1,39 @@
+Task1:
+
+Goal:
+    crack user1 to user6 by computing hashes of the dictionary items in dictionary.txt and comapre them with the users in shadow.
+Approach:
+    Hashing the word based on it length. In my approach I have checked the length of the word and considered all the hashlib functions that can be used.
+    Example mapping:
+    32 -> md5,
+    40-> sha1
+    56 -> sha224
+    64-> sha256,sha3_256, blake2s
+    96 -> sha384, sha3_384
+    128 -> sha512, sha3_512, blake2b
+    Each habhlib constructor is wrapped with a tiny helper so we can call fn(string) and get a lowercase hexdigest of the UTF-8 bytes.
+
+I have coded every function as phases per user:
+    Plain phase- hash each filtered dictionary word directly with all algorithms allowed by the target length and compare to the user's digest.
+    Caeser phase - This method each word shits 1...25 using ASCII aware rotation like:
+    A-Zand a-z rotate mod 10,
+    everything else will remain unchanged.
+    Each ciphertext is hashed and compare but on success the original dictionary word is retunred.
+    Leetspeak - apply exactly one full word mapping:
+    o-> 0, s-> 5, e ->3 a ->4 and others unchanged. Again hash the word and return the original word if it matches.
+    Salt - if the shadow user includes a 5 digit salt, try this one or else it uses the brute-force way by appending 00000-99999 to each word(pw+salt) on a nested loop. As per instructions it treats salts as decimal strings with left zero padding to 5digits. In this program it uses md5 approach.
+
+Output:
+    With each hit we are printing the phase used and the cracked password. with user time and write user:password into password.txt. IF the password is not cracked it prints Not cracked.
+
+Hurdles:
+The salted pass is the most expensive (around 100k salts per word). Its limited scoped and prints progress for  every 100 words so its diagnosable.
+
+
+Time taken to execute
+user1: 0.00
+user2: 0.00
+user3: 0.06
+user4: 0.38
+user5: 187.15
+user6: 0.01

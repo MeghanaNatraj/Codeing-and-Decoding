@@ -1,0 +1,15 @@
+Task2:
+
+Goal:
+Crack the password of user7, who encoded their password with a substitution cipher before hashing. The same ,apping is also used to encrpyt their files. We first recover the mapped from encryted.txt and produce a plaintext.txt and then use that mapping to transform dictionary candidates before hashing and comparing to user7's hash.
+
+Approach:
+I sat down and used chatbox to map each letter that made sense to me like the first word can be "the" and one letter words can be "a" thats how I found out the key to the cipher and then hardcoded it into my code to use to to decrypt the file.
+Here I preserved that punctuation for the Autograder to read it.
+After understanding the mapping, it encodes dictionary word with same substitution key and then hash it using the library according to the length.
+Compares this to user7's digest. On matching it returns original dictionary word.
+I have integrated this in password_cracker so that it can call this as a functions if the user is still on cracked after using all the phases.
+
+Hurdles:
+Understanding the ciphertext and deciding an approach was the biggest confusion. 
+I implemented the analysis.py seperatly and then I released it should be included in password.txt. So it took my time to change that.
